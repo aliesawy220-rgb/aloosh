@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Trimix</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+
+
+<style>
+
+:root{
+
+--primary:#00f5ff;
+
+--secondary:#7209b7;
+
+--glass:rgba(255,255,255,0.08);
+
+--border:rgba(255,255,255,0.15);
+
+}
+
+
+
+body{
+
+margin:0;
+
+font-family:'Cairo',sans-serif;
+
+background:linear-gradient(-45deg,#240046,#3a0ca3,#10002b,#3a0ca3);
+
+background-size:400% 400%;
+
+animation:bgMove 15s ease infinite;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+color:white;
+
+}
+
+
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+
+50%{background-position:100% 50%;}
+
+100%{background-position:0% 50%;}
+
+}
+
+
+
+.app{
+
+width:95%;
+
+max-width:460px;
+
+height:95vh;
+
+background:var(--glass);
+
+backdrop-filter:blur(30px);
+
+border-radius:35px;
+
+padding:20px;
+
+display:flex;
+
+flex-direction:column;
+
+box-shadow:0 30px 80px rgba(0,0,0,0.8);
+
+border:1px solid var(--border);
+
+animation:fadeIn .8s ease;
+
+}
+
+
+
+@keyframes fadeIn{
+
+from{opacity:0; transform:translateY(15px);}
+
+to{opacity:1; transform:translateY(0);}
+
+}
+
+
+
+/* 🔥 Header جديد متحرك */
+
+.header{
+
+text-align:center;
+
+font-size:26px;
+
+font-weight:900;
+
+margin-bottom:15px;
+
+position:relative;
+
+background:linear-gradient(90deg,#00f5ff,#ff00c8,#00ff99,#00f5ff);
+
+background-size:300%;
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+animation:shine 6s linear infinite;
+
+letter-spacing:1px;
+
+text-shadow:0 0 15px rgba(0,245,255,.6);
+
+}
+
+
+
+@keyframes shine{
+
+0%{background-position:0%}
+
+100%{background-position:300%}
+
+}
+
+
+
+.card{
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid var(--border);
+
+border-radius:20px;
+
+padding:12px;
+
+margin-bottom:12px;
+
+}
+
+
+
+.upload{
+
+border:2px dashed rgba(255,255,255,.3);
+
+padding:12px;
+
+border-radius:15px;
+
+text-align:center;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.upload:hover{
+
+background:rgba(0,245,255,.08);
+
+border-color:var(--primary);
+
+}
+
+input[type=file]{display:none;}
+
+
+
+video{
+
+width:100%;
+
+border-radius:15px;
+
+background:black;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.7);
+
+}
+
+
+
+.timeline{
+
+margin-top:10px;
+
+position:relative;
+
+}
+
+
+
+.timeline-bar{
+
+height:6px;
+
+background:rgba(255,255,255,.2);
+
+border-radius:10px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+
+.selection{
+
+position:absolute;
+
+height:100%;
+
+background:linear-gradient(90deg,var(--secondary),var(--primary));
+
+border-radius:10px;
+
+}
+
+
+
+.progress{
+
+position:absolute;
+
+height:100%;
+
+background:rgba(255,255,255,.3);
+
+border-radius:10px;
+
+}
+
+
+
+input[type=range]{
+
+width:100%;
+
+appearance:none;
+
+background:none;
+
+position:absolute;
+
+top:-6px;
+
+pointer-events:none;
+
+}
+
+
+
+input[type=range]::-webkit-slider-thumb{
+
+appearance:none;
+
+width:16px;
+
+height:16px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:0 0 10px rgba(0,245,255,.8);
+
+cursor:pointer;
+
+pointer-events:auto;
+
+}
+
+
+
+.time{
+
+display:flex;
+
+justify-content:space-between;
+
+font-size:12px;
+
+margin-top:6px;
+
+opacity:.85;
+
+}
+
+
+
+.controls{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:8px;
+
+margin-top:8px;
+
+}
+
+
+
+button{
+
+padding:10px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+background:rgba(255,255,255,.1);
+
+color:white;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+background:linear-gradient(45deg,var(--secondary),var(--primary));
+
+transform:translateY(-2px);
+
+}
+
+
+
+button.active{
+
+background:linear-gradient(45deg,#00ff99,#00f5ff);
+
+}
+
+
+
+.trim{
+
+margin-top:auto;
+
+padding:15px;
+
+border-radius:18px;
+
+background:linear-gradient(45deg,var(--secondary),var(--primary));
+
+border:none;
+
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:0 0 25px rgba(0,245,255,.6);
+
+transition:.3s;
+
+opacity:.5;
+
+pointer-events:none;
+
+}
+
+
+
+.trim.enabled{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="app">
+
+
+
+<div class="header">Trimix</div>
+
+
+
+<div class="card">
+
+<label class="upload">
+
+📂 اختر فيديو
+
+<input type="file" id="file" accept="video/*">
+
+</label>
+
+</div>
+
+
+
+<div class="card">
+
+<video id="video"></video>
+
+
+
+<div class="timeline">
+
+<div class="timeline-bar">
+
+<div class="progress" id="progress"></div>
+
+<div class="selection" id="selection"></div>
+
+</div>
+
+<input type="range" id="start" min="0" value="0" step="0.01">
+
+<input type="range" id="end" min="0" value="0" step="0.01">
+
+</div>
+
+
+
+<div class="time">
+
+<span id="startT">00:00</span>
+
+<span id="endT">00:00</span>
+
+</div>
+
+</div>
+
+
+
+<div class="card controls">
+
+<button onclick="setStart()">🎯 بداية</button>
+
+<button onclick="togglePlay()">▶ تشغيل</button>
+
+<button onclick="setEnd()">🏁 نهاية</button>
+
+<button onclick="skip(-5)">⏪ -5ث</button>
+
+<button onclick="skip(5)">⏩ +5ث</button>
+
+<button id="loopBtn" onclick="loopToggle()">🔁 Loop</button>
+
+</div>
+
+
+
+<button class="trim" id="trimBtn">✂ قص الفيديو</button>
+
+
+
+</div>
+
+
+
+<script>
+
+const video=document.getElementById("video");
+
+const start=document.getElementById("start");
+
+const end=document.getElementById("end");
+
+const selection=document.getElementById("selection");
+
+const progress=document.getElementById("progress");
+
+const trimBtn=document.getElementById("trimBtn");
+
+const loopBtn=document.getElementById("loopBtn");
+
+const startT=document.getElementById("startT");
+
+const endT=document.getElementById("endT");
+
+const file=document.getElementById("file");
+
+
+
+let loop=false;
+
+
+
+function format(s){
+
+let m=Math.floor(s/60);
+
+let sec=Math.floor(s%60);
+
+return String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+
+}
+
+
+
+file.onchange=e=>{
+
+video.src=URL.createObjectURL(e.target.files[0]);
+
+trimBtn.classList.add("enabled");
+
+};
+
+
+
+video.onloadedmetadata=()=>{
+
+start.max=end.max=video.duration;
+
+end.value=video.duration;
+
+updateUI();
+
+};
+
+
+
+video.ontimeupdate=()=>{
+
+let duration=video.duration||1;
+
+progress.style.width=(video.currentTime/duration)*100+"%";
+
+
+
+if(loop && video.currentTime>=end.value){
+
+video.currentTime=start.value;
+
+}
+
+};
+
+
+
+start.oninput=end.oninput=updateUI;
+
+
+
+function updateUI(){
+
+if(+start.value>=+end.value){
+
+start.value=end.value-0.01;
+
+}
+
+
+
+let duration=video.duration||1;
+
+let left=(start.value/duration)*100;
+
+let width=((end.value-start.value)/duration)*100;
+
+
+
+selection.style.left=left+"%";
+
+selection.style.width=width+"%";
+
+
+
+startT.innerText=format(start.value);
+
+endT.innerText=format(end.value);
+
+}
+
+
+
+function togglePlay(){
+
+video.paused?video.play():video.pause();
+
+}
+
+
+
+function skip(sec){
+
+video.currentTime=Math.min(Math.max(0,video.currentTime+sec),video.duration);
+
+}
+
+
+
+function setStart(){
+
+start.value=video.currentTime;
+
+updateUI();
+
+}
+
+
+
+function setEnd(){
+
+end.value=video.currentTime;
+
+updateUI();
+
+}
+
+
+
+function loopToggle(){
+
+loop=!loop;
+
+loopBtn.classList.toggle("active");
+
+}
+
+</script>
+
+
+
+</body>
+
+</html
+
+>
+
